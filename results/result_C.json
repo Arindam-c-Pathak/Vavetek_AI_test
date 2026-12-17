@@ -1,0 +1,14 @@
+{
+  "scene_id": "case_c",
+  "request": "Find a route from start to goal.",
+  "status": "infeasible",
+  "attempt_count": 1,
+  "routes": [],
+  "rejected_routes": [],
+  "recommendation": null,
+  "shortfall": {
+    "kind": "proven",
+    "reason": "Obstacle wall forms a complete barrier across the permitted cross-section along the X-axis. The start and goal lie on opposite sides, so every continuous route must intersect the obstacle."
+  },
+  "error": null
+}

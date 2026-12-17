@@ -1,0 +1,7 @@
+
+numpy
+pydantic
+openai
+python-dotenv
+pytest
+jsonschema>=4.20.0

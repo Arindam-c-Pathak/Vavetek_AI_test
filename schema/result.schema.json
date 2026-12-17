@@ -1,0 +1,217 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Autonomous 3D Navigation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scene_id",
+    "request",
+    "status",
+    "attempt_count",
+    "routes",
+    "recommendation",
+    "shortfall",
+    "error",
+    "rejected_routes"
+  ],
+  "properties": {
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "partial",
+        "infeasible",
+        "not_found",
+        "error"
+      ]
+    },
+
+    "rejected_routes": {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["route_id", "waypoints", "errors"],
+        "properties": {
+        "route_id": { "type": "string" },
+        "waypoints": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 30,
+            "items": {
+            "type": "array",
+            "prefixItems": [
+                { "type": "number" },
+                { "type": "number" },
+                { "type": "number" }
+            ],
+            "items": false
+            }
+        },
+        "errors": {
+            "type": "array",
+            "items": { "type": "string" }
+        }
+        }
+    }
+    },
+
+    "attempt_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+    },
+    "routes": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "route_id",
+          "waypoints",
+          "length_m",
+          "min_clearance_m"
+        ],
+        "properties": {
+          "route_id": {
+            "type": "string"
+          },
+          "waypoints": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 30,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                { "type": "number" },
+                { "type": "number" },
+                { "type": "number" }
+              ],
+              "items": false
+            }
+          },
+          "length_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_clearance_m": {
+            "type": ["number", "null"],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "recommendation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["route_id", "reason"],
+      "properties": {
+        "route_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "shortfall": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["kind", "reason"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["proven", "budget_exhausted", "error"]
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "error": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["type", "message"],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "ok" } }
+      },
+      "then": {
+        "properties": {
+          "routes": { "minItems": 3 },
+          "recommendation": { "type": "object" },
+          "shortfall": { "type": "null" },
+          "error": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "partial" } }
+      },
+      "then": {
+        "properties": {
+          "routes": { "minItems": 1, "maxItems": 2 },
+          "recommendation": { "type": "object" },
+          "shortfall": { "type": "object" },
+          "error": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": { "enum": ["infeasible", "not_found"] }
+        }
+      },
+      "then": {
+        "properties": {
+          "routes": { "maxItems": 0 },
+          "recommendation": { "type": "null" },
+          "shortfall": { "type": "object" },
+          "error": { "type": "null" }
+        }
+      }
+    },
+    {
+    "if": {
+        "properties": { "status": { "const": "error" } },
+        "required": ["status"]
+    },
+    "then": {
+        "properties": {
+        "routes": { "maxItems": 0 },
+        "recommendation": { "type": "null" },
+        "shortfall": {
+            "type": "object",
+            "properties": {
+            "kind": { "const": "error" }
+            },
+            "required": ["kind", "reason"]
+        },
+        "error": { "type": "object" }
+        }
+    }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "scene_id": "case_a",
+  "request": "Find three routes and recommend the shortest.",
+  "status": "partial",
+  "attempt_count": 1,
+  "routes": [
+    {
+      "route_id": "route_1",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.45,
+          2.45,
+          2.5
+        ],
+        [
+          6.55,
+          2.45,
+          2.5
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 10.243,
+      "min_clearance_m": 0.55
+    },
+    {
+      "route_id": "route_2",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.45,
+          7.55,
+          2.5
+        ],
+        [
+          6.55,
+          7.55,
+          2.5
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 10.243,
+      "min_clearance_m": 0.55
+    }
+  ],
+  "rejected_routes": [],
+  "recommendation": {
+    "route_id": "route_1",
+    "reason": "Recommended for its shortest validated length of 10.243 m, with a minimum clearance of 0.550 m."
+  },
+  "shortfall": {
+    "kind": "budget_exhausted",
+    "reason": "The planning budget ended before three distinct valid routes were found."
+  },
+  "error": null
+}

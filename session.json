@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "scene_id": "case_b",
+  "scene": {
+    "id": "B",
+    "bounds": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        10.0,
+        10.0,
+        10.0
+      ]
+    },
+    "start": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "goal": [
+      9.0,
+      5.0,
+      2.0
+    ],
+    "max_altitude": 4.0,
+    "max_distance": 30.0,
+    "clearance": 0.5,
+    "obstacles": [
+      {
+        "id": "O1",
+        "min": [
+          4.0,
+          3.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          7.0,
+          5.0
+        ]
+      },
+      {
+        "id": "O2",
+        "min": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          2.0,
+          9.0
+        ]
+      }
+    ],
+    "preference": "clearance"
+  },
+  "constraints": {
+    "id": "B",
+    "bounds": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        10.0,
+        10.0,
+        10.0
+      ]
+    },
+    "start": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "goal": [
+      9.0,
+      5.0,
+      2.0
+    ],
+    "max_altitude": 4.0,
+    "max_distance": 30.0,
+    "clearance": 0.5,
+    "obstacles": [
+      {
+        "id": "O1",
+        "min": [
+          4.0,
+          3.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          7.0,
+          5.0
+        ]
+      },
+      {
+        "id": "O2",
+        "min": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          2.0,
+          9.0
+        ]
+      }
+    ],
+    "preference": "clearance"
+  },
+  "last_request": "Now find the route with the greatest clearance among the feasible routes.",
+  "history": [
+    {
+      "request": "Find three routes and recommend the shortest.",
+      "scene_id": "case_a"
+    },
+    {
+      "request": "Use case B obstacles and limit altitude to 4 m.",
+      "scene_id": "case_b"
+    },
+    {
+      "request": "Now find the route with the greatest clearance among the feasible routes.",
+      "scene_id": "case_b"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scene_id": "case_b",
+  "request": "Now find the route with the greatest clearance among the feasible routes.",
+  "status": "partial",
+  "attempt_count": 1,
+  "routes": [
+    {
+      "route_id": "route_1",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.45,
+          7.55,
+          2.5
+        ],
+        [
+          6.55,
+          7.55,
+          2.5
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 10.243,
+      "min_clearance_m": 0.55
+    }
+  ],
+  "rejected_routes": [],
+  "recommendation": {
+    "route_id": "route_1",
+    "reason": "Recommended for its greatest validated minimum clearance of 0.550 m, with a route length of 10.243 m."
+  },
+  "shortfall": {
+    "kind": "budget_exhausted",
+    "reason": "The planning budget ended before three distinct valid routes were found."
+  },
+  "error": null
+}
